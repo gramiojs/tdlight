@@ -1,0 +1,16 @@
+{
+	"name": "@gramio/tdlight",
+	"version": "0.0.1",
+	"exports": {
+		".": "./src/index.ts",
+		"./all": "./src/all.ts",
+		"./user": "./src/user.ts"
+	},
+	"publish": {
+		"include": ["deno.json", "src", "README.md", "LICENSE"]
+	},
+	"imports": {
+		"@gramio/types": "npm:@gramio/types@^9.6.1"
+	},
+	"nodeModulesDir": "auto"
+}

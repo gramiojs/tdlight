@@ -1,0 +1,78 @@
+{
+	"name": "@gramio/tdlight",
+	"version": "0.0.1",
+	"description": "Type compatibility layer for tdlight-telegram-bot-api — declaration merging over @gramio/types for tdlight's extra methods, object fields, and user mode",
+	"main": "dist/index.cjs",
+	"module": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./all": {
+			"import": {
+				"types": "./dist/all.d.ts",
+				"default": "./dist/all.js"
+			},
+			"require": {
+				"types": "./dist/all.d.cts",
+				"default": "./dist/all.cjs"
+			}
+		},
+		"./user": {
+			"import": {
+				"types": "./dist/user.d.ts",
+				"default": "./dist/user.js"
+			},
+			"require": {
+				"types": "./dist/user.d.cts",
+				"default": "./dist/user.cjs"
+			}
+		}
+	},
+	"type": "module",
+	"author": "kravets",
+	"license": "MIT",
+	"readme": "https://gramio.dev/bot-api/tdlight",
+	"homepage": "https://github.com/gramiojs/tdlight",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/gramiojs/tdlight.git"
+	},
+	"keywords": [
+		"gramio",
+		"gramio-plugin",
+		"tdlight",
+		"telegram",
+		"telegram-bot-api",
+		"userbot",
+		"types",
+		"declaration-merging"
+	],
+	"scripts": {
+		"build": "pkgroll",
+		"check": "tsc -p tsconfig.json",
+		"test": "tsc -p tsconfig.json && tsc -p tsconfig.test-bot.json && tsc -p tsconfig.test-user.json && tsc -p tsconfig.test-all.json",
+		"prepublishOnly": "bun run test && bunx pkgroll",
+		"lint": "bunx @biomejs/biome check src",
+		"lint:fix": "bun lint --write"
+	},
+	"peerDependencies": {
+		"@gramio/types": ">=9"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@gramio/types": "^9.6.1",
+		"@types/bun": "^1.1.14",
+		"pkgroll": "^2.5.1",
+		"typescript": "^5.7.2"
+	},
+	"files": ["dist"]
+}
